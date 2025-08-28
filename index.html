@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AURELIA — Luxury Fashion 2025</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              carbon: '#0b0b0b',
+              ink: '#111418',
+              champagne: '#D4AF37',
+              champagneSoft: '#E8D7A3',
+              fog: '#f5f5f4',
+            },
+            fontFamily: {
+              display: ['Cormorant Garamond', 'serif'],
+              sans: ['Inter', 'system-ui', 'sans-serif']
+            },
+            boxShadow: {
+              luxe: '0 10px 25px rgba(0,0,0,0.25)'
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      :root {
+        --gold: #D4AF37;
+      }
+      .gold-text { color: var(--gold); }
+      .gold-bg { background: linear-gradient(120deg, #F7E7B7, #D4AF37 45%, #8C6D1F); }
+      .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.08); }
+      .gold-border { border-image: linear-gradient(90deg,#E8D7A3,#D4AF37,#9B7B1C) 1; }
+      .btn { @apply inline-flex items-center justify-center px-5 py-3 rounded-2xl text-sm font-medium transition; }
+      .btn-primary { @apply text-white; background-image: linear-gradient(90deg,#3b3b3b,#121212); border: 1px solid #2a2a2a; }
+      .btn-primary:hover { filter: brightness(1.15); }
+      .btn-gold { color: #111; background: linear-gradient(120deg,#F8E7BB,#E2C468,#B7901E); box-shadow: 0 4px 18px rgba(212,175,55,.35); }
+      .btn-gold:hover { filter: brightness(1.05); }
+      .tag { @apply text-[11px] tracking-wide px-2.5 py-1 rounded-full border; }
+      .fade-in { animation: fade .7s ease both; }
+      @keyframes fade { from {opacity:0; transform: translateY(6px)} to {opacity:1; transform: translateY(0)} }
+      .hero-clip { clip-path: inset(0 round 2rem); }
+    </style>
+  </head>
+  <body class="bg-ink text-white selection:bg-champagne/30 selection:text-white">
+    <!-- Announcement bar -->
+    <div class="w-full bg-carbon/90 border-b border-white/10 text-center text-sm py-2">
+      <p class="max-w-screen-xl mx-auto">🚀 Ra mắt BST Thu Đông 2025 · Freeship 2h tại HN/HCM · <span class="gold-text font-semibold">Ưu đãi thành viên Black Card</span></p>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-ink/80 glass border-b border-white/10">
+      <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <button id="openMenu" class="lg:hidden p-2 rounded-xl hover:bg-white/5" aria-label="Mở menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+
+          <a href="#" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl gold-bg"></div>
+            <span class="font-display text-2xl tracking-wide">AURELIA</span>
+          </a>
+
+          <nav class="hidden lg:flex items-center gap-8 text-sm">
+            <a href="#collections" class="hover:text-champagne">Bộ sưu tập</a>
+            <a href="#new" class="hover:text-champagne">Mới nhất 2025</a>
+            <a href="#lookbook" class="hover:text-champagne">Lookbook</a>
+            <a href="#concierge" class="hover:text-champagne">Concierge</a>
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <div class="relative hidden sm:block">
+              <input id="search" placeholder="Tìm: jacket, loafer..." class="w-60 bg-white/5 border border-white/10 rounded-2xl px-4 py-2 pl-10 focus:outline-none focus:ring-2 focus:ring-champagne/40" />
+              <svg class="absolute left-3 top-2.5 h-5 w-5 opacity-60" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M10 2a8 8 0 105.293 14.293l4.707 4.707 1.414-1.414-4.707-4.707A8 8 0 0010 2zm0 2a6 6 0 100 12 6 6 0 000-12z" clip-rule="evenodd"/></svg>
+            </div>
+            <button id="openCart" class="p-2 rounded-xl hover:bg-white/5" aria-label="Giỏ hàng">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4h-2l-1 2h2l3.6 7.59-1.35 2.45A2 2 0 0010 19h9v-2h-8.42l1.1-2h6.32a2 2 0 001.8-1.1l3-6A1 1 0 0022 5H6.21l-.94-2H2V1h3a1 1 0 01.92.61L7 4z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10">
+        <div class="px-6 py-4 space-y-3">
+          <a href="#collections" class="block">Bộ sưu tập</a>
+          <a href="#new" class="block">Mới nhất 2025</a>
+          <a href="#lookbook" class="block">Lookbook</a>
+          <a href="#concierge" class="block">Concierge</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+      <div class="relative overflow-hidden hero-clip border border-white/10 shadow-luxe">
+        <picture>
+          <source srcset="https://images.unsplash.com/photo-1518544801976-3e188ea7f31f?q=80&w=2400&auto=format&fit=crop" media="(min-width: 1024px)">
+          <img class="w-full h-[60vh] object-cover object-center" alt="Luxury couture" src="https://images.unsplash.com/photo-1558222217-42e61e67f26b?q=80&w=1600&auto=format&fit=crop"/>
+        </picture>
+        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/20"></div>
+        <div class="absolute bottom-0 left-0 right-0 p-8 sm:p-12">
+          <span class="tag border-white/20 bg-white/10">Quiet Luxury · 2025</span>
+          <h1 class="mt-4 font-display text-4xl sm:text-6xl leading-tight">BST Thu Đông 2025 — <span class="gold-text">Sculpted Elegance</span></h1>
+          <p class="mt-3 max-w-2xl text-white/80">Chất liệu cashmere được chứng nhận, đường cắt tối giản, tinh thần bền vững. Thiết kế dành cho bạn của năm 2025.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#new" class="btn btn-gold">Mua ngay</a>
+            <a href="#lookbook" class="btn btn-primary">Xem lookbook</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust badges -->
+    <section class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="glass rounded-2xl p-5 border border-white/10">
+        <p class="text-sm">🚚 Giao nhanh 2h nội thành</p>
+      </div>
+      <div class="glass rounded-2xl p-5 border border-white/10">
+        <p class="text-sm">🤝 Concierge 24/7 & đổi trả 30 ngày</p>
+      </div>
+      <div class="glass rounded-2xl p-5 border border-white/10">
+        <p class="text-sm">🌱 Carbon-neutral · Bao bì tái chế</p>
+      </div>
+    </section>
+
+    <!-- Collections -->
+    <section id="collections" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+      <div class="flex items-end justify-between">
+        <h2 class="font-display text-3xl sm:text-4xl">Bộ sưu tập</h2>
+        <div class="flex gap-2">
+          <button data-filter="all" class="tag border-white/15 bg-white/5 hover:bg-white/10">Tất cả</button>
+          <button data-filter="quiet" class="tag border-white/15 bg-white/5 hover:bg-white/10">Quiet Luxury</button>
+          <button data-filter="genderless" class="tag border-white/15 bg-white/5 hover:bg-white/10">Genderless</button>
+          <button data-filter="sustainable" class="tag border-white/15 bg-white/5 hover:bg-white/10">Sustainable</button>
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card -->
+        <article class="group rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-b from-white/5 to-transparent product-card" data-tags="quiet sustainable">
+          <img class="h-72 w-full object-cover group-hover:scale-[1.02] transition" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1600&auto=format&fit=crop" alt="Cashmere Coat"/>
+          <div class="p-6">
+            <div class="flex items-center gap-2"> <span class="tag border-white/15">New</span> <span class="tag border-white/15">Quiet Luxury</span></div>
+            <h3 class="mt-3 font-display text-2xl">Cashmere Longline Coat</h3>
+            <p class="text-white/70 text-sm">Cashmere Mông Cổ · Nút sừng tự nhiên</p>
+            <div class="mt-4 flex items-center justify-between">
+              <p class="text-lg">28.900.000₫</p>
+              <button class="btn btn-primary add-to-cart" data-name="Cashmere Longline Coat" data-price="28900000">Thêm vào giỏ</button>
+            </div>
+          </div>
+        </article>
+        <!-- Card -->
+        <article class="group rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-b from-white/5 to-transparent product-card" data-tags="genderless sustainable">
+          <img class="h-72 w-full object-cover" src="https://images.unsplash.com/photo-1559696788-4bd2250815f8?q=80&w=1600&auto=format&fit=crop" alt="Sculpted Blazer"/>
+          <div class="p-6">
+            <div class="flex items-center gap-2"> <span class="tag border-white/15">Iconic</span> <span class="tag border-white/15">Genderless</span></div>
+            <h3 class="mt-3 font-display text-2xl">Sculpted Wool Blazer</h3>
+            <p class="text-white/70 text-sm">Len merino siêu mịn · Vai cấu trúc</p>
+            <div class="mt-4 flex items-center justify-between">
+              <p class="text-lg">19.500.000₫</p>
+              <button class="btn btn-primary add-to-cart" data-name="Sculpted Wool Blazer" data-price="19500000">Thêm vào giỏ</button>
+            </div>
+          </div>
+        </article>
+        <!-- Card -->
+        <article class="group rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-b from-white/5 to-transparent product-card" data-tags="quiet">
+          <img class="h-72 w-full object-cover" src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?q=80&w=1600&auto=format&fit=crop" alt="Silk Dress"/>
+          <div class="p-6">
+            <div class="flex items-center gap-2"> <span class="tag border-white/15">Runway</span></div>
+            <h3 class="mt-3 font-display text-2xl">Bias-cut Silk Dress</h3>
+            <p class="text-white/70 text-sm">Lụa satin Ý · Rủ mềm hoàn hảo</p>
+            <div class="mt-4 flex items-center justify-between">
+              <p class="text-lg">22.800.000₫</p>
+              <button class="btn btn-primary add-to-cart" data-name="Bias-cut Silk Dress" data-price="22800000">Thêm vào giỏ</button>
+            </div>
+          </div>
+        </article>
+        <!-- Card -->
+        <article class="group rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-b from-white/5 to-transparent product-card" data-tags="sustainable">
+          <img class="h-72 w-full object-cover" src="https://images.unsplash.com/photo-1543087903-1ac2ec7aa8c5?q=80&w=1600&auto=format&fit=crop" alt="Vegan Leather Loafer"/>
+          <div class="p-6">
+            <div class="flex items-center gap-2"> <span class="tag border-white/15">Vegan</span> <span class="tag border-white/15">Sustainable</span></div>
+            <h3 class="mt-3 font-display text-2xl">Vegan Leather Loafer</h3>
+            <p class="text-white/70 text-sm">Da thực vật · Đế Vibram</p>
+            <div class="mt-4 flex items-center justify-between">
+              <p class="text-lg">9.600.000₫</p>
+              <button class="btn btn-primary add-to-cart" data-name="Vegan Leather Loafer" data-price="9600000">Thêm vào giỏ</button>
+            </div>
+          </div>
+        </article>
+        <!-- Card -->
+        <article class="group rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-b from-white/5 to-transparent product-card" data-tags="quiet genderless">
+          <img class="h-72 w-full object-cover" src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?q=80&w=1600&auto=format&fit=crop" alt="Minimal Shirt"/>
+          <div class="p-6">
+            <div class="flex items-center gap-2"> <span class="tag border-white/15">Essential</span></div>
+            <h3 class="mt-3 font-display text-2xl">Minimal Poplin Shirt</h3>
+            <p class="text-white/70 text-sm">Cotton Ai Cập · Không nhăn</p>
+            <div class="mt-4 flex items-center justify-between">
+              <p class="text-lg">4.200.000₫</p>
+              <button class="btn btn-primary add-to-cart" data-name="Minimal Poplin Shirt" data-price="4200000">Thêm vào giỏ</button>
+            </div>
+          </div>
+        </article>
+        <!-- Card -->
+        <article class="group rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-b from-white/5 to-transparent product-card" data-tags="quiet">
+          <img class="h-72 w-full object-cover" src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=1600&auto=format&fit=crop" alt="Wide-Leg Trousers"/>
+          <div class="p-6">
+            <div class="flex items-center gap-2"> <span class="tag border-white/15">Tailored</span></div>
+            <h3 class="mt-3 font-display text-2xl">Wide-Leg Wool Trousers</h3>
+            <p class="text-white/70 text-sm">Len Nhật · Nếp ly sâu</p>
+            <div class="mt-4 flex items-center justify-between">
+              <p class="text-lg">7.900.000₫</p>
+              <button class="btn btn-primary add-to-cart" data-name="Wide-Leg Wool Trousers" data-price="7900000">Thêm vào giỏ</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- New In 2025 -->
+    <section id="new" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+      <div class="flex items-end justify-between">
+        <h2 class="font-display text-3xl sm:text-4xl">Mới nhất 2025</h2>
+        <select id="sort" class="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm">
+          <option value="popular">Phổ biến</option>
+          <option value="low">Giá thấp - cao</option>
+          <option value="high">Giá cao - thấp</option>
+        </select>
+      </div>
+
+      <div id="gridNew" class="mt-8 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+        <!-- Template items injected by JS -->
+      </div>
+
+      <div class="mt-8 text-center">
+        <a class="btn btn-primary" href="#">Xem thêm 40+ sản phẩm</a>
+      </div>
+    </section>
+
+    <!-- Lookbook / Video -->
+    <section id="lookbook" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div class="rounded-3xl overflow-hidden border border-white/10">
+        <div class="aspect-video">
+          <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0&modestbranding=1" title="Runway 2025" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div class="rounded-3xl overflow-hidden border border-white/10 p-8 bg-white/5">
+        <h3 class="font-display text-3xl">Lookbook — <span class="gold-text">Monochrome Edit</span></h3>
+        <p class="mt-3 text-white/80">Tối giản nhưng tinh xảo: đen, kem và ánh vàng. Các set đồ gợi ý cho doanh nhân, sự kiện và dạo phố.</p>
+        <ul class="mt-6 space-y-3 text-sm text-white/80 list-disc list-inside">
+          <li>Set 01: Blazer điêu khắc + Quần ống suông + Loafer</li>
+          <li>Set 02: Áo lụa bias-cut + Áo choàng cashmere</li>
+          <li>Set 03: Áo sơ mi poplin + Quần tây rộng + Thắt lưng da hạt</li>
+        </ul>
+        <div class="mt-6 flex gap-3">
+          <button class="btn btn-gold">Tải lookbook PDF</button>
+          <button class="btn btn-primary">Đặt lịch stylist 1-1</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Concierge / Services -->
+    <section id="concierge" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-3xl border border-white/10 p-7 bg-white/5">
+        <h4 class="font-display text-2xl">May đo Atelier</h4>
+        <p class="mt-2 text-white/80 text-sm">Cá nhân hoá số đo, monogram vàng 24K, giao trong 7 ngày.</p>
+      </div>
+      <div class="rounded-3xl border border-white/10 p-7 bg-white/5">
+        <h4 class="font-display text-2xl">Stylist AI</h4>
+        <p class="mt-2 text-white/80 text-sm">Gợi ý size & mix đồ thông minh dựa trên thói quen của bạn.</p>
+      </div>
+      <div class="rounded-3xl border border-white/10 p-7 bg-white/5">
+        <h4 class="font-display text-2xl">Phòng VIP</h4>
+        <p class="mt-2 text-white/80 text-sm">Hẹn thử đồ riêng tư với champagne & piano.</p>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
+      <h2 class="font-display text-3xl sm:text-4xl">Khách hàng nói gì</h2>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <blockquote class="rounded-3xl p-6 border border-white/10 bg-white/5">“Chất liệu tuyệt vời, đường may hoàn hảo.”<footer class="mt-3 text-white/60">— Minh Anh, HN</footer></blockquote>
+        <blockquote class="rounded-3xl p-6 border border-white/10 bg-white/5">“Phong cách quiet luxury chuẩn 2025.”<footer class="mt-3 text-white/60">— Quốc Huy, HCM</footer></blockquote>
+        <blockquote class="rounded-3xl p-6 border border-white/10 bg-white/5">“Dịch vụ concierge làm mình mê mẩn.”<footer class="mt-3 text-white/60">— Thảo Ly, ĐN</footer></blockquote>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="max-w-screen-md mx-auto px-4 sm:px-6 lg:px-8 mt-20 text-center">
+      <h3 class="font-display text-3xl">Nhận ưu đãi Black Card</h3>
+      <p class="mt-2 text-white/70">Thành viên nhận quà sinh nhật, quyền truy cập trước & ưu đãi độc quyền.</p>
+      <form class="mt-6 flex gap-3 justify-center">
+        <input required type="email" placeholder="Email của bạn" class="w-64 sm:w-80 bg-white/5 border border-white/10 rounded-2xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-champagne/40" />
+        <button class="btn btn-gold" type="submit">Đăng ký</button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-20 border-t border-white/10">
+      <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-2xl gold-bg"></div>
+            <span class="font-display text-xl tracking-wide">AURELIA</span>
+          </div>
+          <p class="mt-3 text-sm text-white/70">Cửa hàng flagship: 88 Đồng Khởi, Q.1, TP.HCM</p>
+        </div>
+        <div>
+          <h5 class="font-semibold mb-3">Mua sắm</h5>
+          <ul class="space-y-2 text-sm text-white/70">
+            <li><a href="#">Nam</a></li>
+            <li><a href="#">Nữ</a></li>
+            <li><a href="#">Phụ kiện</a></li>
+            <li><a href="#">Giảm giá</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold mb-3">Hỗ trợ</h5>
+          <ul class="space-y-2 text-sm text-white/70">
+            <li><a href="#">CSKH 24/7</a></li>
+            <li><a href="#">Chính sách đổi trả</a></li>
+            <li><a href="#">Bảo hành</a></li>
+            <li><a href="#">Giao hàng</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold mb-3">Kết nối</h5>
+          <div class="flex gap-3">
+            <a class="p-2 rounded-xl hover:bg-white/5" href="#" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3zm10 1a1 1 0 100 2 1 1 0 000-2zM12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>
+            </a>
+            <a class="p-2 rounded-xl hover:bg-white/5" href="#" aria-label="TikTok">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M16 3a5 5 0 01.6 2.4 5.6 5.6 0 003.4 3.4A6.9 6.9 0 0122 9v3a9 9 0 01-6-2v6.5A5.5 5.5 0 1110.5 11H13a3.5 3.5 0 103.5 3.5V2.5h-.5A4.5 4.5 0 0016 3z"/></svg>
+            </a>
+            <a class="p-2 rounded-xl hover:bg-white/5" href="#" aria-label="YouTube">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.9 3.5 12 3.5 12 3.5s-7.9 0-9.4.6A3 3 0 00.5 6.2 31.7 31.7 0 000 12a31.7 31.7 0 00.5 5.8 3 3 0 002.1 2.1c1.5.6 9.4.6 9.4.6s7.9 0 9.4-.6a3 3 0 002.1-2.1 31.7 31.7 0 00.5-5.8 31.7 31.7 0 00-.5-5.8zM9.8 15.5V8.5L16 12l-6.2 3.5z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="pb-10 text-center text-xs text-white/50">© 2025 AURELIA Maison. All Rights Reserved.</div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cartDrawer" class="fixed inset-0 z-[60] hidden">
+      <div class="absolute inset-0 bg-black/50" id="overlay"></div>
+      <aside class="absolute right-0 top-0 h-full w-full sm:w-[420px] bg-ink border-l border-white/10 p-6 flex flex-col">
+        <div class="flex items-center justify-between">
+          <h4 class="font-display text-2xl">Giỏ hàng</h4>
+          <button id="closeCart" class="p-2 rounded-xl hover:bg-white/5">✕</button>
+        </div>
+        <div id="cartItems" class="mt-6 space-y-4 flex-1 overflow-auto"></div>
+        <div class="mt-6 pt-4 border-t border-white/10">
+          <div class="flex items-center justify-between text-lg"><span>Tổng</span><span id="cartTotal">0₫</span></div>
+          <button class="btn btn-gold w-full mt-4">Thanh toán</button>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      // Mock data for "Mới nhất 2025"
+      const products = [
+        { id: 1, name: 'Satin Slip Dress', price: 11800000, img: 'https://images.unsplash.com/photo-1520975954732-35dd22fd3ac5?q=80&w=1600&auto=format&fit=crop' },
+        { id: 2, name: 'Cropped Cashmere Cardigan', price: 8600000, img: 'https://images.unsplash.com/photo-1612336307429-8a898d811127?q=80&w=1600&auto=format&fit=crop' },
+        { id: 3, name: 'Double Monk Strap', price: 9900000, img: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop' },
+        { id: 4, name: 'Pleated Midi Skirt', price: 6200000, img: 'https://images.unsplash.com/photo-1515468381879-40d0ded81016?q=80&w=1600&auto=format&fit=crop' },
+        { id: 5, name: 'Oversized Trench Coat', price: 15900000, img: 'https://images.unsplash.com/photo-1516826957135-700dedea698c?q=80&w=1600&auto=format&fit=crop' },
+        { id: 6, name: 'Silk Neck Scarf', price: 2100000, img: 'https://images.unsplash.com/photo-1511295742363-6865f43f7cb0?q=80&w=1600&auto=format&fit=crop' },
+        { id: 7, name: 'Leather Tote 48H', price: 17800000, img: 'https://images.unsplash.com/photo-1584916201218-c081d7a6d689?q=80&w=1600&auto=format&fit=crop' },
+        { id: 8, name: 'Wool Blend Beanie', price: 1200000, img: 'https://images.unsplash.com/photo-1518806118471-f28b20a1d79a?q=80&w=1600&auto=format&fit=crop' },
+      ];
+
+      function formatVND(n) { return n.toLocaleString('vi-VN') + '₫'; }
+
+      function renderNew(sorted = 'popular') {
+        const container = document.getElementById('gridNew');
+        let list = [...products];
+        if (sorted === 'low') list.sort((a,b) => a.price - b.price);
+        if (sorted === 'high') list.sort((a,b) => b.price - a.price);
+        container.innerHTML = '';
+        list.forEach(p => {
+          const card = document.createElement('article');
+          card.className = 'rounded-3xl overflow-hidden border border-white/10 bg-white/5';
+          card.innerHTML = `
+            <div class="aspect-[4/5] overflow-hidden">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover hover:scale-[1.03] transition"/>
+            </div>
+            <div class="p-4">
+              <h4 class="font-medium">${p.name}</h4>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-sm text-white/80">${formatVND(p.price)}</span>
+                <button class="btn btn-primary add-to-cart" data-name="${p.name}" data-price="${p.price}">Thêm</button>
+              </div>
+            </div>`;
+          container.appendChild(card);
+        });
+      }
+
+      // Sorting
+      const sortSel = document.getElementById('sort');
+      sortSel.addEventListener('change', e => renderNew(e.target.value));
+      renderNew('popular');
+
+      // Mobile menu toggle
+      const openMenu = document.getElementById('openMenu');
+      const mobileMenu = document.getElementById('mobileMenu');
+      openMenu.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+      // Product filters (Collections)
+      document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-filter');
+          document.querySelectorAll('.product-card').forEach(card => {
+            const tags = card.getAttribute('data-tags');
+            const show = key === 'all' || tags.includes(key);
+            card.style.display = show ? '' : 'none';
+          });
+        });
+      });
+
+      // Simple cart
+      const drawer = document.getElementById('cartDrawer');
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      const overlay = document.getElementById('overlay');
+      const openCart = document.getElementById('openCart');
+      const closeCart = document.getElementById('closeCart');
+
+      let cart = [];
+
+      function updateCartUI() {
+        cartItems.innerHTML = '';
+        let total = 0;
+        cart.forEach((item, idx) => {
+          total += item.price * item.qty;
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 border border-white/10 rounded-2xl p-3';
+          row.innerHTML = `
+            <div>
+              <div class="text-sm font-medium">${item.name}</div>
+              <div class="text-xs text-white/60">x${item.qty}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button aria-label="Giảm" class="px-2 py-1 rounded-lg bg-white/5 border border-white/10" data-idx="${idx}" data-act="dec">-</button>
+              <button aria-label="Tăng" class="px-2 py-1 rounded-lg bg-white/5 border border-white/10" data-idx="${idx}" data-act="inc">+</button>
+              <span class="w-20 text-right">${formatVND(item.price * item.qty)}</span>
+              <button aria-label="Xoá" class="px-2 py-1 rounded-lg bg-white/5 border border-white/10" data-idx="${idx}" data-act="del">✕</button>
+            </div>`;
+          cartItems.appendChild(row);
+        });
+        cartTotal.textContent = formatVND(total);
+      }
+
+      function openDrawer() { drawer.classList.remove('hidden'); }
+      function closeDrawer() { drawer.classList.add('hidden'); }
+
+      openCart.addEventListener('click', openDrawer);
+      overlay.addEventListener('click', closeDrawer);
+      closeCart.addEventListener('click', closeDrawer);
+
+      document.body.addEventListener('click', e => {
+        const btn = e.target.closest('.add-to-cart');
+        if (btn) {
+          const name = btn.getAttribute('data-name');
+          const price = Number(btn.getAttribute('data-price'));
+          const found = cart.find(i => i.name === name);
+          if (found) found.qty++; else cart.push({ name, price, qty: 1 });
+          updateCartUI();
+          openDrawer();
+        }
+        if (e.target.matches('[data-act]')) {
+          const idx = Number(e.target.getAttribute('data-idx'));
+          const act = e.target.getAttribute('data-act');
+          if (act === 'inc') cart[idx].qty++;
+          if (act === 'dec') cart[idx].qty = Math.max(1, cart[idx].qty - 1);
+          if (act === 'del') cart.splice(idx,1);
+          updateCartUI();
+        }
+      });
+
+      // Search quick highlight
+      document.getElementById('search').addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        document.querySelectorAll('#gridNew article, #collections .product-card').forEach(card => {
+          card.style.opacity = !q || card.textContent.toLowerCase().includes(q) ? '1' : '0.35';
+        });
+      });
+    </script>
+  </body>
+</html>
+
+gmail : kieubatien5555@gmail.com
